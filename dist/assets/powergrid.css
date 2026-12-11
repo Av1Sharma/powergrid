@@ -1,0 +1,74 @@
+
+/* PowerGrid identity. Keep the reference's editorial cartographic layout. */
+:root { --text: 16px; --small: 13px; }
+.wordmark { letter-spacing: .24em; font-size: 14px; }
+.powergrid-credit { font-size: 16px; line-height: 1.5; margin: 18px 0; }
+.intro .lede { max-width: 340px; }
+.heat button, .price-modes button, .regions button { min-height: 44px; }
+.heat { height: 44px; }
+.price-modes:not([hidden]) { height: auto; min-height: 44px; }
+.wordmark { min-height: 44px; }
+.about-link { min-height: 44px; display: none; }
+.about-link:not([hidden]) { align-content: center; }
+.zip-form { height: 44px; }
+.zip-form .zip-box { align-items: center; padding-top: 2px; }
+.zip-form input { min-height: 38px; font-size: 16px; }
+.random { width: 44px; height: 44px; flex-shrink: 0; }
+.intro-form { flex-wrap: wrap; row-gap: 8px; }
+.pg-search-label { flex-basis: 100%; font-size: 14px; color: var(--muted); text-align: left; }
+.intro-form .zip-box { flex: 1 1 0; }
+.intro-form button { min-height: 46px; }
+.pg-examples { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.pg-examples a { min-height: 32px; display: inline-flex; align-items: center; color: var(--ink); }
+.pg-data-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.intro-form:has([aria-invalid="true"]) .zip-box { border-color: var(--error); outline-color: var(--error); }
+.intro-form:has([aria-invalid="true"]) .pg-search-label { color: var(--error); }
+.tl-play, .paged .tl-play { width: 44px; height: 44px; }
+.tl-play:after, .paged .tl-play:after { inset: 0; }
+.map-info { width: 44px; height: 44px; place-items: center; right: max(6px, calc(var(--box) - 13px)); bottom: calc(100% + 2px); }
+.map-info:after { inset: 0; }
+.map-info svg { width: 24px; height: 24px; }
+.paged .tl-day { display: block; line-height: 1.3; }
+.paged .tl-day .term, .paged .tl-day .day-button { min-width: 44px; min-height: 44px; display: inline-block; vertical-align: middle; line-height: 44px; }
+.paged .tl-day .day-button:after { inset: 0; height: auto; }
+.paged .tl-clock { font-size: 17px; }
+.paged .tl-scrubber { min-height: 48px; }
+@media (width >= 580px) { .about-link:not([hidden]) { display: block; } }
+button, a, input { transition: background-color .18s ease, color .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (width <= 719px) {
+  :root { --text: 14px; --small: 12px; }
+  .wordmark { font-size: 13px; letter-spacing: .2em; }
+  .intro .lede { margin-inline: auto; }
+  .heat button { min-height: 44px; }
+  .pg-search-label { text-align: center; }
+  .pg-examples { justify-content: center; }
+  .top, .top:has(~ .panel.report:not(.ghost)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    align-items: center;
+  }
+  .top .wordmark { grid-area: 1 / 1; justify-self: start; }
+  .top #heat { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
+  .top .find { grid-area: 1 / 2; width: auto; min-width: 0; max-width: 220px; gap: 8px; margin-left: 0; }
+  .top .about-link { grid-area: 2 / 2; justify-self: end; }
+  .top:has(~ .panel.report:not(.ghost)) .wordmark { margin-right: 0; }
+  .top:has(~ .panel.report:not(.ghost)) .wordmark .name { opacity: 1; max-width: 10em; }
+  .top:has(~ .panel.report:not(.ghost)) .wordmark .back { width: 7px; height: 12px; margin-right: 7px; }
+  .top:has(~ .panel.report:not(.ghost)) .wordmark:after { inset: 0; }
+  .top:has(~ .panel.report:not(.ghost)) .zip-tag { display: none; }
+  .top:has(~ .panel.report:not(.ghost)) .zip-form:not(.edited, :has(input:focus)) [type="submit"] { display: none; }
+  .top:has(~ .panel.report:not(.ghost)) .zip-form:not(.edited, :has(input:focus)) .zip-box { width: 82px; }
+  .top:has(~ .panel.report:not(.ghost)):has(.zip-form.edited, #place:focus) #heat { display: flex; }
+  .top:has(.zip-form.edited, #place:focus) .find { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; }
+  .top:has(.zip-form.edited, #place:focus) #heat { grid-row: 3; }
+  .top:has(.zip-form.edited, #place:focus) .about-link { grid-row: 3; }
+  .top:has(.zip-form.edited, #place:focus) .zip-form { flex: 1; }
+  .top:has(.zip-form.edited, #place:focus) .zip-box { flex: 1; }
+  .top:has(~ .panel.report:not(.ghost)) .zip-form:is(.edited, :has(input:focus)) [type="submit"] { display: inline-flex; }
+  .intro .pg-data-note { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual" />
+    <title>PowerGrid · Your energy, explained</title>
+    <meta name="description" content="Enter a ZIP code or a city to see the power plants and lines behind its electricity, hour by hour." />
+    <link rel="canonical" href="https://powergrid-atlas.asharmava1.chatgpt.site/" />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta name="theme-color" content="#28292b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PowerGrid" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Your energy, explained" />
+    <meta property="og:description" content="Enter a ZIP code or a city to see the power plants and lines behind its electricity, hour by hour." />
+    <meta property="og:url" content="https://powergrid-atlas.asharmava1.chatgpt.site/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="apple-mobile-web-app-title" content="PowerGrid" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "PowerGrid", "url": "https://powergrid-atlas.asharmava1.chatgpt.site/", "description": "Enter a ZIP code or a city to see the power plants and lines behind its electricity, hour by hour."}</script>
+    <link rel="preload" href="/data/map.json" as="fetch" crossorigin="anonymous" />
+    <script type="module" crossorigin src="/assets/index-aA4H0A8v.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/format-CS_Dp1a_.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BRPp1fyd.css">
+    <link rel="preload" href="/data/lines/973999c1.json" as="fetch" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/assets/powergrid.css" />
+  <link rel="stylesheet" href="/assets/powergrid-theme.css" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css" />
+  <script type="module" src="/assets/powergrid-ux.js"></script>
+  </head>
+  <body>
+    <!-- The bolt on both Trace buttons, the header's and the intro's, drawn as the fuels' line icons are. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="bolt" viewBox="0 0 16 16"><path d="M9.2 1.6 3.6 9.1h4.1l-1.1 5.3 5.8-7.6H8.3z" /></symbol></svg>
+    <div id="map"></div>
+    <header class="top">
+      <a class="wordmark" id="wordmark" href="/"><svg class="back" viewBox="0 0 8 14" aria-hidden="true"><path d="M6.5 1.5 1.5 7l5 5.5" /></svg><span class="name">PowerGrid</span></a>
+      <a class="pg-back" href="/" aria-label="Back to national map">Back to map</a>
+      <div id="heat" class="heat" role="group" aria-label="Map" hidden>
+        <button type="button" data-view="power" aria-pressed="true">Power</button>
+        <button type="button" data-view="plants" aria-pressed="false">Plants</button>
+        <button type="button" data-view="prices" aria-pressed="false">Prices</button>
+      </div>
+      <div class="find">
+        <!-- The field takes typing only, as `TYPED_ONLY` in format.ts says. -->
+        <form id="place-form" class="zip-form" novalidate hidden>
+          <label class="zip-box"><span class="zip-tag" aria-hidden="true">ZIP</span><input id="place" name="search" autocomplete="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" aria-label="ZIP code or city" /></label>
+          <button type="submit"><svg class="bolt" aria-hidden="true"><use href="#bolt" /></svg><span>Search</span></button>
+          <button type="button" id="recenter" class="recenter" hidden>Recenter</button>
+        </form>
+        <button type="button" id="random" class="random" aria-label="Somewhere random" title="Somewhere random" hidden><span class="die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+      </div>
+      <!-- About, named at the header's end on the way in and the heat maps, where the header has room (styles.css). -->
+      <button type="button" id="about-link" class="inline-link about-link" aria-haspopup="dialog" aria-controls="about" hidden>About</button>
+    </header>
+    <main class="panel intro">
+      <section id="statement" class="statement">
+        <p class="subline">Drawing the map</p>
+        <noscript>
+          <h1 class="headline">Your energy, explained</h1>
+          <p class="subline">PowerGrid needs JavaScript to draw its map.</p>
+        </noscript>
+      </section>
+      <section id="timeline" class="timeline" aria-label="Time of day" hidden></section>
+      <details id="annual-retail" class="retail-details" hidden>
+        <summary><span>Annual retail</span><span class="retail-total"></span></summary>
+        <div class="retail-body"></div>
+      </details>
+      <!-- After the words, so the keyboard reaches the place and the report before About. -->
+      <button type="button" id="about-open" class="map-info" aria-label="About PowerGrid and map credits" aria-haspopup="dialog" aria-controls="about" title="About PowerGrid and map credits" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><circle cx="10" cy="5.4" r="1.25"/><path d="M7.8 8.4h3.1v6h1.4v1H7.8v-1h1.3v-5H7.8z"/></svg>
+      </button>
+    </main>
+    <p id="status" class="sr-only" role="status"></p>
+    <div id="picker" class="picker" hidden></div>
+    <div id="towns" class="picker" hidden></div>
+    <dialog id="about" class="about" aria-labelledby="about-title">
+      <div class="about-page">
+        <header class="about-head">
+          <h2 id="about-title">About PowerGrid</h2>
+          <form method="dialog"><button class="about-close" aria-label="Close">×</button></form>
+        </header>
+        <div id="about-body" class="about-body" tabindex="-1" autofocus>
+    <p class="about-intro">PowerGrid estimates where your power comes from and what it costs.</p>
+    <p class="powergrid-credit">An independent electricity atlas, adapted from <a href="https://headwatts.rmcentush.com" target="_blank" rel="noopener">Headwatts</a>. This edition uses a locally hosted data snapshot from December 8, 2026. Prices and hourly patterns are estimates, not a live electricity feed.</p><p class="about-credit">Power lines © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>.</p>
+    <dl class="about-method">
+      <dt>Your supply</dt><dd>We use your supplier’s reported mix, or its plants’ output. Power it buys on the market takes the local grid’s mix.</dd>
+      <dt>Plants and lines</dt><dd>Solid lines lead to plants your supplier owns or buys from. Dashed lines lead to likely sources on your grid, chosen by output and distance, whoever buys their power. They reach at most 500 miles along the lines. Plants under 10 MW, and those that rarely run, as backup generators, aren’t shown. Miles follow mapped power lines, with estimated links at each end. A dashed line without miles means the local lines aren’t mapped.</dd>
+      <dt>A typical day</dt><dd>Each hour averages the weather, home use, and fuel mix for that time of year. A plan’s solar runs when the sun and batteries do, so a mostly solar plan draws the local grid’s mix at night.</dd>
+      <dt>Prices</dt><dd>Power wholesale is the hourly bulk price. Retail is what homes pay over a year for power and delivery.</dd>
+    </dl>
+    <details class="about-section"><summary>Maps and prices</summary><div><dl class="rows"><dt>Plans</dt><dd>A plan changes your fuel mix. The same local lines deliver it.</dd><dt>Power</dt><dd>On the opening map, each pulse takes the color of the nearest large plant along its line.</dd><dt>Plants</dt><dd>Colors show the fuel making the most power nearby. Both hourly maps compare places at the same local hour. Dots mark plant sites of 10 MW or more, including batteries. Select one for its fuels and capacity. Zoom in for smaller sites, or choose All plant sites.</dd><dt>Batteries</dt><dd>Most grid areas report their batteries’ hourly output. Solar reported after dark, or beyond what the sun allows at dusk, counts as batteries. When a grid omits solar, we spread its plants’ monthly output across daylight hours. In a month an area reports neither, we estimate its batteries’ output from their capacity and how batteries run elsewhere that month.</dd><dt>Hydro</dt><dd>Large and small dams, and pumped storage’s output, as most grid areas report it. Pumping water uphill counts as nothing.</dd><dt>Oil</dt><dd>Petroleum fuels such as diesel, plus waste gases and recovered heat.</dd><dt>Power wholesale</dt><dd>The national chart shows the average and the middle 80% of local prices. A ZIP’s day average weights each hour by home use. Where no market publishes prices, we estimate them.</dd><dt>Retail</dt><dd>Each ZIP shows its default supplier’s average price. Delivery is reported or estimated from power costs, filings, and similar utilities. California’s includes some fees and public programs.</dd></dl></div></details>
+    
+    <details class="about-section"><summary>Sources and coverage</summary><div>
+    <p>Grid mixes and market prices cover the 12 months through November 2026. Hourly fuel patterns cover three years. Coverage includes all 50 states and DC. Where only local records exist, the map names plants without hourly shares. Some remote homes run their own generators.</p>
+    <dl class="rows"><dt>Plants</dt><dd>The U.S. Energy Information Administration (EIA) for <a href="https://www.eia.gov/electricity/data/eia860/" target="_blank" rel="noopener">plants and owners</a>, <a href="https://www.eia.gov/electricity/data/eia860m/" target="_blank" rel="noopener">generator status</a>, and <a href="https://www.eia.gov/electricity/data/eia923/" target="_blank" rel="noopener">monthly generation</a>, Oak Ridge National Laboratory’s <a href="https://doi.org/10.21951/EHA_FY2026/3374497" target="_blank" rel="noopener">Existing Hydropower Assets</a> (Johnson, Kao, and Uría-Martínez, 2026), and the <a href="https://tmwa.com/wp-content/uploads/2025/09/TMWA-WRP-August-2025_v8.pdf#page=15" target="_blank" rel="noopener">Truckee Meadows</a> and <span style="white-space: nowrap"><a href="https://www.usbr.gov/watersmart/weeg/docs/2023/Truckee-CarsonIrrigationDistrict_508.pdf#page=3" target="_blank" rel="noopener">Truckee-Carson</a></span> water agencies for four Nevada powerhouses</dd><dt>Mixes</dt><dd>EIA’s <a href="https://www.eia.gov/electricity/gridmonitor/" target="_blank" rel="noopener">hourly grid data</a>, the <a href="https://www.caiso.com/todays-outlook/supply" target="_blank" rel="noopener">California ISO</a>, utilities, utility commissions, the <a href="https://www.energy.ca.gov/programs-and-topics/programs/power-source-disclosure-program/power-content-label" target="_blank" rel="noopener">California Energy Commission</a>, and <a href="https://www.commerce.wa.gov/energy-policy/electricity-policy/fuel-mix-disclosure/" target="_blank" rel="noopener">Washington’s</a> and <a href="https://www.oregon.gov/energy/energy-oregon/Pages/Electricity-Mix-in-Oregon.aspx" target="_blank" rel="noopener">Oregon’s</a> energy offices</dd><dt>Abroad</dt><dd><a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx" target="_blank" rel="noopener">CENACE</a>, and adapted from <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510002001" target="_blank" rel="noopener">Statistics Canada</a>, tables <span style="white-space: nowrap">25-10-0020-01</span> and <span style="white-space: nowrap">25-10-0084-01</span>, 2025. This does not constitute an endorsement by Statistics Canada.</dd><dt>Local grids</dt><dd>The <a href="https://www.akenergyauthority.org/What-We-Do/Power-Cost-Equalization/PCE-Reports-Publications" target="_blank" rel="noopener">Alaska Energy Authority</a>, locations adapted from the <a href="https://akenergygateway.alaska.edu/" target="_blank" rel="noopener">Alaska Energy Data Gateway</a> (CC&nbsp;BY&nbsp;4.0), the <a href="https://energy.usgs.gov/uswtdb/" target="_blank" rel="noopener">U.S. Wind Turbine Database</a>, northern Maine’s <a href="https://www.nmisa.com/wp-content/uploads/2026/04/2026-Seven-Year-Outlook-Final.pdf" target="_blank" rel="noopener">2026 grid outlook</a>, and Natural Resources Canada via the <a href="https://datasets.wri.org/datasets/global-power-plant-database" target="_blank" rel="noopener">Global Power Plant Database</a> (CC&nbsp;BY&nbsp;4.0)</dd><dt>Lines</dt><dd>OpenStreetMap, the California Energy Commission, and HIFLD</dd><dt>Territories</dt><dd>Utility commissions, <a href="https://www.selc.org/" target="_blank" rel="noopener">SELC</a>, the <a href="https://energync.org/" target="_blank" rel="noopener">NC Sustainable Energy Association</a>, the <a href="https://akenergygateway.alaska.edu/" target="_blank" rel="noopener">Alaska Center for Energy and Power</a> (CC&nbsp;BY&nbsp;4.0), and HIFLD</dd><dt>Prices</dt><dd><a href="https://oasis.caiso.com/" target="_blank" rel="noopener">California ISO</a>, <a href="https://portal.spp.org/" target="_blank" rel="noopener">Southwest Power Pool</a>, <a href="https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/" target="_blank" rel="noopener">MISO</a>, <a href="https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER" target="_blank" rel="noopener">ERCOT</a>, <a href="https://www.nyiso.com/energy-market-operational-data" target="_blank" rel="noopener">NYISO</a>, <a href="https://www.iso-ne.com/isoexpress/web/reports/pricing" target="_blank" rel="noopener">ISO New England</a>, EIA’s <a href="https://www.eia.gov/electricity/data/eia861/" target="_blank" rel="noopener">utility survey</a>, and <a href="https://www.ferc.gov/industries-data/electric/general-information/electric-industry-forms/form-no-714-annual-electric" target="_blank" rel="noopener">FERC</a> filings through <a href="https://catalyst.coop/pudl/" target="_blank" rel="noopener">Catalyst Cooperative’s PUDL</a> (CC&nbsp;BY&nbsp;4.0)</dd><dt>Homes</dt><dd><a href="https://data.openei.org/submissions/4520" target="_blank" rel="noopener">NREL</a>’s End-Use Load Profiles and weather (CC&nbsp;BY&nbsp;4.0)</dd><dt>Places</dt><dd>The <a href="https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html" target="_blank" rel="noopener">Census Bureau</a>, <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC&nbsp;BY&nbsp;4.0), <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, and <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a></dd></dl></div></details></div>
+      </div>
+    </dialog>
+  </body>
+</html>
